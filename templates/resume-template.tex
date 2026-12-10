@@ -1,0 +1,148 @@
+% Adjust paper and font size when necessary
+\documentclass[a4paper, 11pt]{article}
+% Adjust paper margins when necessary
+\usepackage[left=0.5in, right=0.5in, top=0.5in]{geometry}
+% Allows text to be displayed in multiple columns
+\usepackage{multicol}
+% Allows changing how default section macros behave
+\usepackage{titlesec}
+% Allows changing the format of enumerate and itemize blocks
+\usepackage{enumitem}
+% Allows custom widths for tabular blocks (tables)
+\usepackage{tabularx}
+% Allows calculation to be done on size params (e.g. width)
+\usepackage{calc}
+
+%---------- Section Horizontal Lines ----------%
+% Add or omit horizontal lines below the '\section{}' macro
+\newif\ifsectionrule % Create if command
+\sectionrulefalse % Set horizontal line rule to false by default
+
+% Modify '\section{}' macro to display horizontal line below it only if '\sectionruletrue'
+\titleformat{\section}
+  {\normalfont\Large\bfseries}
+  {\thesection}
+  {1em}
+  {}
+  [\ifsectionrule\titlerule\fi]
+
+% Custom macro that uses a '\section{}' macro with the horizontal line
+\newcommand{\ruledsection}[1]{%
+  \sectionruletrue
+  \section*{#1}%
+  % Set condition to false after so that horizontal lines only appear when \ruledsection is used and not with \section
+  \sectionrulefalse
+}
+
+%---------- Custom Macros ----------%
+% Named macro for creating a list block of key points in a section
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+
+% Specific key point in a section displayed in two columns
+% Includes Title, Date, Location/Address, and a name (e.g. company, school)
+% \resumeSubHeading{% Title %}{% Date %}{% Name %}{% Address %}
+\newcommand{\resumeSubHeading}[4]{
+  \vspace{-2pt}\item 
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small #3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-5pt}
+}
+
+% Named macro for creating a list of achievements under a specific point
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2pt}}
+
+% Descriptions or specific achievement under a key point
+\newcommand{\resumeItem}[1]{\item{{#1 \vspace{-4pt}}}}
+
+\pagestyle{empty} % Hide page numbering
+
+% Note: I've made liberal use of \vpsace{} to help compress info and override default spacing. You may remove them or modify them when necessary.
+
+\begin{document}
+%%=============== Section: Personal Details ===============%%
+\begin{center}
+  {\huge \textbf{Your Name}} \\ \vspace{0pt}
+  \begin{multicols}{2}
+    \begin{flushleft}
+      your\_email@email.com \\
+      Phone Number
+    \end{flushleft}
+
+    \begin{flushright}
+      Your Address \\
+      Link to some website
+    \end{flushright}
+  \end{multicols}
+\end{center}\vspace{-15pt}
+
+% Adds a horizontal separator
+\noindent\rule{\linewidth}{0.4pt}\vspace{-15pt}
+
+%%=============== Section: Profile ===============%%
+% This section can be omitted when you already have substantial work experience/projects
+% This is only used to help summarize your work experience into 2-3 easily readable sentences
+\section*{Profile}\vspace{-5pt}
+Summarize your work experience and expertise here.
+Keep your summary short and concise (2-3 sentences).
+This is just here to help give people an idea of what to expect in your work experience.
+\vspace{-10pt}
+
+% Feel free to omit irrelevant sections
+
+%%=============== Section: Work Experience ===============%%
+\ruledsection{Work Experience}
+\resumeSubHeadingListStart
+  \resumeSubHeading{Job Title 2}{Jan. 2026 -- Dec. 2026}{Company B}{Address 2}
+  \resumeItemListStart
+    \resumeItem{Thing you did}
+    \resumeItem{Another thing you did}
+    \resumeItem{More things you did}
+  \resumeItemListEnd
+
+  \resumeSubHeading{Job Title 1}{Jan. 2025 -- Dec. 2025}{Company A}{Address 1}
+  \resumeItemListStart
+    \resumeItem{Thing you did}
+    \resumeItem{Another thing you did}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%%=============== Section: Projects ===============%%
+\ruledsection{Projects}
+\resumeSubHeadingListStart
+  % You don't have to fill-out all details
+  \resumeSubHeading{Project Name 1}{}{Company Name}{}
+  \resumeItemListStart
+    \resumeItem{Project detail 1}
+    \resumeItem{Project detail 2}
+  \resumeItemListEnd
+
+  \resumeSubHeading{Project Name 2}{}{Personal Project}{}
+  \resumeItemListStart
+    \resumeItem{Project detail 1}
+    \resumeItem{Project detail 2}
+    \resumeItem{Project detail 3}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%%=============== Section: Technical Skills ===============%%
+\ruledsection{Technical Skills}
+% This is an example of a section that uses a more free-style format
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \normalsize{\item{
+    \textbf{Skill Set 1: }{Sample 1, Sample 2} \\
+    \textbf{Skill Set 2: }{Sample A, Sample B}
+  }}
+\end{itemize}
+
+%%=============== Section: Education ===============%%
+\ruledsection{Education}
+\resumeSubHeadingListStart
+  \resumeSubHeading{University 1}{2021 -- 2024}{Degree}{Latin Honors}
+\resumeSubHeadingListEnd
+
+%%=============== Other Sections ===============%%
+% Add other sections here using the same format as the previous sections
+\end{document}
