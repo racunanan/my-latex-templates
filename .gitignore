@@ -1,0 +1,10 @@
+# Ignore LaTeX output folder
+out_dir/
+
+# Ignore LaTeX auxilliary files (including PDFs)
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.log
+*.pdf
