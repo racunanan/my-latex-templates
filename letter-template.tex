@@ -1,0 +1,46 @@
+% Adjust paper and font size when necessary
+\documentclass[a4paper, 12pt]{letter}
+% Adjust paper margins when necessary
+\usepackage[left=1in, right=1in, top=1in]{geometry}
+% To include image of signature, include graphicx pkg
+\usepackage{graphicx}
+% To allow math calcs in size params (e.g. width), include calc pkg
+\usepackage{calc}
+
+\date{January 1, 1999}
+
+% Include this if you don't want to include pic of signature
+% \signature{Sender Name}
+
+\begin{document}
+% begin{letter}{% Your preamble here %}
+% Note: Letters are always centered on the page,
+%   hence the large space at the top of the page.
+\begin{letter}{
+  Name of Recipient \\
+  Company Name \\
+  Address
+}
+\opening{Dear Recipient,}
+
+We have been trying to reach you concerning your vehicle's extended warranty.
+
+You should have received a notice in the mail about your car's extended warranty eligibility.
+Since we have not gotten a response, we are giving you a final courtesy call before we close out your file.
+
+Press 2 to be removed and placed on our do-not-call list.
+To speak to someone about possibly extending or reinstating your vehicle's warranty, press 1 to speak with a warranty specialist.
+
+% Use this if pic of signature is included
+\closing{
+  Sincerely, \\
+  % `width=0.5\linewidth` needs calc pkg to work
+  \fromsig{\includegraphics[width=0.5\linewidth]{./assets/signature}} \\[-0.8em]
+  \fromname{Sender Name}
+}
+
+% Use this if no signature is included
+% \closing{Sincerely,}
+
+\end{letter}
+\end{document}
