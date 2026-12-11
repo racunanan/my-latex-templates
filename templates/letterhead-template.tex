@@ -1,0 +1,50 @@
+% Adjust paper and font size when necessary
+\documentclass[a4paper, 12pt]{article}
+% Adjust paper margins as necessary
+% 'headheight' dictates height of the letterhead
+% 'headsep' is the space between content and the letterhead
+\usepackage[top=1.6in, headheight=1.5in, headsep=0.3in, bottom=1in, left=1in, right=1in]{geometry}
+% Allows customized headers
+\usepackage{fancyhdr}
+% Allows the use of images
+\usepackage{graphicx}
+
+\pagestyle{fancy} % Activates the 'fancyhdr' pkg for entire doc
+\fancyhf{} % Reset all header and footer formatting
+
+% Header image that spans entire page
+\fancyhead[C]{\makebox[\textwidth]{\includegraphics[width=\paperwidth]{../assets/letterhead}}}
+
+% Header image that goes past margins, but doesn't span page
+% \fancyhead[C]{\makebox[0pt]{\includegraphics[width=\dimexpr \textwidth + 1.2in \relax]{../assets/letterhead}}}
+
+\fancyfoot[C]{\thepage} % Add back page number at the bottom of page
+
+% Adjust thickness of line separator between header and body
+\renewcommand{\headrulewidth}{0pt}
+
+\begin{document}
+\section{First Section}
+Sample Text
+
+\section{Second Section}
+\subsection{Subsection 1}
+Sample Text
+\subsection{Subsection 2}
+Sample Text
+
+\clearpage
+
+\section{Third Section}
+\subsection{Subsection A}
+Sample Text
+\subsubsection{Point A}
+Sample Text
+\subsection{Subsection B}
+\subsubsection{Point B.1}
+Sample Text
+\subsubsection{Point B.2}
+Sample Text
+\subsection{Subsection C}
+Sample Text
+\end{document}
