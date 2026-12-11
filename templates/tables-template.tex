@@ -1,0 +1,96 @@
+\documentclass[a4paper, 12pt]{article}
+\usepackage[left=1in, top=1in, right=1in]{geometry}
+% Provides macros for making minimalist tables
+\usepackage{booktabs}
+% Useful for preventing floating elements (e.g. tables, figures) from bleeding to a different section
+\usepackage[section]{placeins}
+% Provides expanded formatting for tables
+\usepackage{array}
+\usepackage{hyperref}
+
+% Sets table numbering to follow section number
+\counterwithin{table}{section}
+
+% Set table cell spacing
+\setlength{\tabcolsep}{15pt}
+\renewcommand{\arraystretch}{1.2}
+
+\begin{document}
+\section*{\LaTeX{} Tables}
+%%=============== Section: Regular Table ===============%%
+\section{Regular Table}
+There are many ways to style a table in \LaTeX{} using built-in macros.
+Table \ref{tab:regular_table} is just one of many examples.
+It uses two lines to separate the header and column, and it features vertical rules between each cell.
+The table also has all values in its leftmost cell set to bold thanks to the \texttt{array} package.
+
+You may also add custom styling to each cell, change the size of a cell, and merge cells.
+Many resources are available online that showcase the different ways you can use \LaTeX{} to design tables that best fit your needs.
+For starters, refer to \href{https://www.overleaf.com/learn/latex/Tables}{Overleaf Tables} to give you an idea on how tables work in \LaTeX{}.
+
+%----- Regular Table w/ custom styling -----%
+\begin{table}[ht]
+  % The 'array' package is used here to make all values in the first cell boldfaced
+  \centering
+  \begin{tabular}{|>{\bfseries}l|c|}
+    \hline
+    \textbf{Column 1} & \textbf{Column 2} \\
+    \hline \hline
+    Label 1 & Data 1 \\
+    \hline
+    Label 2 & Data 2 \\
+    \hline
+    Label 3 & Data 3 \\
+    \hline
+  \end{tabular}
+  \caption{Regular Table}
+  \label{tab:regular_table}
+\end{table}
+
+%%=============== Section: Booktabs Table ===============%%
+\section{Booktabs Table}
+Table \ref{tab:booktab_table} shows an example of a table created using the \texttt{booktabs} package.
+This package provides macros such as \texttt{toprule}, \texttt{midrule}, and \texttt{bottomrule}.
+Creating tables using this package produces minimalistic tables with little horizontal rules.
+Table \ref{tab:booktab_table_vertical} shows another \texttt{booktabs} table but with vertical rules.
+
+%----- Plain Booktabs Table -----%
+% 'h' -> place here; 't' -> move to top
+\begin{table}[ht]
+  \centering
+  % 'lc' -> 2 cells; 1st cell aligned left, 2nd cell aligned center
+  \begin{tabular}{lc}
+    % Table Header
+    \toprule
+    % '&' is the column separator
+    \textbf{Column 1} & \textbf{Column 2} \\
+
+    % Table Lines
+    \midrule
+    Label 1 & Data 1 \\
+    Label 2 & Data 2 \\
+    Label 3 & Data 3 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Booktabs Table}
+  \label{tab:booktab_table}
+\end{table}
+
+%----- Booktabs Table w/ vertical rules -----%
+\begin{table}[ht]
+  \centering
+  % Notice the '|' between 
+  \begin{tabular}{l|c}
+    \toprule
+    \textbf{Column 1} & \textbf{Column 2} \\
+
+    \midrule
+    Label 1 & Data 1 \\
+    Label 2 & Date 2 \\
+    Label 3 & Data 3 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Booktabs Table w/ vertical rules}
+  \label{tab:booktab_table_vertical}
+\end{table}
+\end{document}
