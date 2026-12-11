@@ -22,3 +22,25 @@ out_dir/
 *.snm
 *.blg
 *-SAVE-ERROR
+
+# Ignore auxilliary files that may be in a directory
+**/*.aux
+**/*.fdb_latexmk
+**/*.fls
+**/*.synctex.gz
+**/*.synctex(busy)
+**/*.log
+**/*.pdf
+**/*.4ct
+**/*.4tc
+**/*.idv
+**/*.lg
+**/*.lof
+**/*.tmp
+**/*.xref
+**/*.loc
+**/*.run.xml
+**/*.soc
+**/*.snm
+**/*.blg
+**/*-SAVE-ERROR
