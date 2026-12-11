@@ -1,0 +1,142 @@
+% 'titlepage' option creates a separate title page at the start
+% 'report' and 'book' classes don't need this option as they already have a title page by default
+\documentclass[a4paper, 12pt, titlepage]{article}
+\usepackage[left=1in, right=1in, top=1in]{geometry}
+% 'hidelinks' option hides the default red box around a link
+\usepackage[hidelinks]{hyperref}
+% Allows captions to be customized
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{menukeys}
+
+\counterwithin{figure}{section}
+
+%%=============== Title Page ===============%%
+\title{\textbf{\LaTeX{} Table of Contents Sample}}
+\author{
+  Your Name \\
+  \vspace{0.5in} \\
+  Your Affiliation
+}
+\date{January 1, 1999}
+
+\begin{document}
+\maketitle % Displays the title page
+
+%%=============== Table of Contents ===============%%
+% 'gobble' hides and does not increment the page number
+\pagenumbering{gobble}
+\tableofcontents % This is all you need. LaTeX does the rest.
+\newpage % Ensures that content follows on the page after the TOC
+\pagenumbering{arabic} % Restore page number (starts at 1 because of gobble)
+
+%%=============== Section: Abstract ===============%%
+\section*{Abstract}
+% LaTeX TOC only accounts for numbered sections
+% Unnumbered sections need to be added manually
+% In this case, this section is added to the TOC as 'Abstract' and has the 'section' hierarchy
+\addcontentsline{toc}{section}{Abstract}
+Welcome to this \LaTeX{} document about table of contents!
+This part here is an abstract, so it does not have a numbered section.
+In order to make this section appear in the table of contents, you need to add it manually with the \texttt{addcontentsline} macro.
+
+By default, \LaTeX{} table of contents only adds \emph{numbered} sections and subsections.
+Macros like \texttt{section*} will not be added by default.
+Be sure to use \texttt{addcontentsline} when you need to add unnumbered sections like an appendix or the glossary to the table of contents.
+
+%%=============== Section: Introduction ===============%%
+\section{Introduction}
+\LaTeX{} recognizes numbered sections and automatically adds them to the table of contents.
+All you have to do is declare \texttt{tableofcontents} before the start of your content.
+Just be sure to adjust the page numbers and page break when you do because \texttt{tableofcontents} does not a page break by default.
+
+\subsection{Subsections in the Table of Contents}
+The table of contents can show subsections as well.
+It also follows the proper numbering, so you don't have to adjust it yourself.
+The table of contents also has built-in links that jump to the section.
+By default, each line in the table of contents would have a red box, which looks ugly.
+This is why \texttt{hidelinks} was added to the \texttt{hyperref} package to hide the red box.
+The consequence of this is that links in the content itself would have no red box.
+
+\subsubsection{A Sub-subsection in the Table of Contents}
+The table of contents can display sections up to two (2) levels deep.
+For an \texttt{article} class document, this won't really come up.
+In the case of a \texttt{book} class document, however, \texttt{subsubsections}
+will not appear in the table of contents.
+
+Articles typically follow this hierarchy: \menu{section > subsection > subsubsection}.
+Books follow this hierarchy: \menu{chapter > section > subsection > subsubsection}.
+Since books have an added \texttt{chapter} block, \texttt{subsubsection} will be too deep to show in the table of contents.
+Keep this in mind when working with these two document classes.
+
+%%=============== Placeholder Sections ===============%%
+%%--------------- Section: Placeholder 2 ---------------%%
+\section{Review of Related Literature}
+Just adding some placeholder sections here to show how the table of contents would look like with multiple sections and subsections.
+
+\subsection{Literature 1}
+lorem ipsum dolor sit amet consectetur adipiscing elit fugiat qui odio commodo sunt voluptatum distinctio facere temporibus ducimus temporibus voluptas deserunt et assumenda ut laborum consectetur quo
+
+\subsection{Literature 2}
+lorem ipsum dolor sit amet consectetur adipiscing elit fugiat qui odio commodo sunt voluptatum distinctio facere temporibus ducimus temporibus voluptas deserunt et assumenda ut laborum consectetur quo
+
+%%--------------- Section: Placeholder 3 ---------------%%
+\section{Methodology}
+lorem ipsum dolor sit amet consectetur adipiscing elit fugiat qui odio commodo sunt voluptatum distinctio facere temporibus ducimus temporibus voluptas deserunt et assumenda ut laborum consectetur quo in assumenda culpa et non facilis dolorum et similique magna lorem et ad in voluptas eos temporibus proident distinctio iusto tempor sed deserunt
+
+\subsection{Method 1}
+lorem ipsum dolor sit amet consectetur adipiscing elit fugiat qui odio commodo sunt voluptatum distinctio facere temporibus ducimus temporibus voluptas deserunt et assumenda ut laborum consectetur quo in assumenda culpa et non facilis dolorum et similique magna lorem et ad in voluptas eos temporibus proident distinctio iusto tempor sed deserunt
+
+\subsubsection{Key detail for Method 1}
+lorem ipsum dolor sit amet consectetur adipiscing elit fugiat qui odio commodo sunt voluptatum distinctio facere temporibus ducimus temporibus voluptas deserunt et assumenda ut laborum consectetur quo in assumenda culpa et non facilis dolorum et similique magna lorem et ad in voluptas eos temporibus proident distinctio iusto tempor sed deserunt
+
+\subsubsection{Caveats for Method 1}
+lorem ipsum dolor sit amet consectetur adipiscing elit fugiat qui odio commodo sunt voluptatum distinctio facere temporibus ducimus temporibus voluptas deserunt et assumenda ut laborum consectetur quo in assumenda culpa et non facilis dolorum et similique magna lorem et ad in voluptas eos temporibus proident distinctio iusto tempor sed deserunt
+
+\subsection{Method 2}
+lorem ipsum dolor sit amet consectetur adipiscing elit fugiat qui odio commodo sunt voluptatum distinctio facere temporibus ducimus temporibus voluptas deserunt et assumenda ut laborum consectetur quo in assumenda culpa et non facilis dolorum et similique magna lorem et ad in voluptas eos temporibus proident distinctio iusto tempor sed deserunt
+
+\subsubsection{Key detail for Method 2}
+lorem ipsum dolor sit amet consectetur adipiscing elit fugiat qui odio commodo sunt voluptatum distinctio facere temporibus ducimus temporibus voluptas deserunt et assumenda ut laborum consectetur quo in assumenda culpa et non facilis dolorum et similique magna lorem et ad in voluptas eos temporibus proident distinctio iusto tempor sed deserunt
+
+%%--------------- Section: Placeholder 4 ---------------%%
+\section{Experiment and Results}
+\subsection{First Stage Results}
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.4\linewidth]{../assets/placeholder}
+  \caption{Placeholder image}
+  \label{fig:placeholder1}
+\end{figure}
+
+\subsection{Second Stage Results}
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.4\linewidth]{../assets/placeholder}
+  \caption{Placeholder image}
+  \label{fig:placeholder2}
+\end{figure}
+
+%%--------------- Section: Placeholder 5 ---------------%%
+\section{Conclusion}
+lorem ipsum dolor sit amet consectetur adipiscing elit fugiat qui odio commodo sunt voluptatum distinctio facere temporibus ducimus temporibus voluptas deserunt et assumenda ut laborum consectetur quo in assumenda culpa et non facilis dolorum et similique magna lorem et ad in voluptas eos temporibus proident distinctio iusto tempor sed deserunt
+
+\clearpage
+
+%%=============== Appendix ===============%%
+\section*{Appendices}
+\addcontentsline{toc}{section}{Appendices}
+
+\subsection*{Appendix A}
+You can structure unnumbered sections in whatever way you wish.
+You may consolidate all appendices into one entry in the table of contents and use \texttt{subsections} to split each unique appendix.
+You may also add each appendix to the table of contents.
+\newpage
+
+\subsection*{Appendix B}
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.4\linewidth]{../assets/placeholder}
+  \caption*{Unnumbered Placeholder Image}
+\end{figure}
+\end{document}
