@@ -1,0 +1,260 @@
+{
+  "files.associations": {
+        "*.sty": "latex",
+        "*.cls": "latex"
+  },
+  "files.exclude": {
+      "**/*.4ct": true,
+      "**/*.4tc": true,
+      "**/*.fdb_latexmk": true,
+      "**/*.idv": true,
+      "**/*.lg": true,
+      "**/*.lof": true,
+      "**/*.synctex.gz": true,
+      "**/*.synctex(busy)": true,
+      "**/*.tmp": true,
+      "**/*.xref": true,
+      "**/*.fls": true,
+      "**/*.loc": true,
+      "**/*.run.xml": true,
+      "**/*.soc": true,
+      "**/*.snm": true,
+      "**/*.blg": true,
+      "**/*-SAVE-ERROR": true
+  },
+  "latex-workshop.latex.tools": [
+      {
+          "name": "latexmk",
+          "command": "latexmk",
+          "args": [
+          "-synctex=1",
+          "-interaction=nonstopmode",
+          "-file-line-error",
+          "-pdf",
+          "-outdir=%OUTDIR%",
+          "%DOC%"
+          ],
+          "env": {}
+      },
+      {
+          "name": "lualatexmk",
+          "command": "latexmk",
+          "args": [
+          "-synctex=1",
+          "-interaction=nonstopmode",
+          "-file-line-error",
+          "-lualatex",
+          "-outdir=%OUTDIR%",
+          "%DOC%"
+          ],
+          "env": {}
+      },
+      {
+          "name": "xelatexmk",
+          "command": "latexmk",
+          "args": [
+          "-synctex=1",
+          "-interaction=nonstopmode",
+          "-file-line-error",
+          "-xelatex",
+          "-outdir=%OUTDIR%",
+          "%DOC%"
+          ],
+          "env": {}
+      },
+      {
+          "name": "latexmk_rconly",
+          "command": "latexmk",
+          "args": [
+          "%DOC%"
+          ],
+          "env": {}
+      },
+      {
+          "name": "pdflatex",
+          "command": "pdflatex",
+          "args": [
+          "-synctex=1",
+          "-interaction=nonstopmode",
+          "-file-line-error",
+          "%DOC%"
+          ],
+          "env": {}
+      },
+      {
+          "name": "bibtex",
+          "command": "bibtex",
+          "args": [
+          "%DOCFILE%"
+          ],
+          "env": {}
+      },
+      {
+          "name": "rnw2tex",
+          "command": "Rscript",
+          "args": [
+          "-e",
+          "knitr::opts_knit$set(concordance = TRUE); knitr::knit('%DOCFILE_EXT%')"
+          ],
+          "env": {}
+      },
+      {
+          "name": "jnw2tex",
+          "command": "julia",
+          "args": [
+          "-e",
+          "using Weave; weave(\"%DOC_EXT%\", doctype=\"tex\")"
+          ],
+          "env": {}
+      },
+      {
+          "name": "jnw2texminted",
+          "command": "julia",
+          "args": [
+          "-e",
+          "using Weave; weave(\"%DOC_EXT%\", doctype=\"texminted\")"
+          ],
+          "env": {}
+      },
+      {
+          "name": "pnw2tex",
+          "command": "pweave",
+          "args": [
+          "-f",
+          "tex",
+          "%DOC_EXT%"
+          ],
+          "env": {}
+      },
+      {
+          "name": "pnw2texminted",
+          "command": "pweave",
+          "args": [
+          "-f",
+          "texminted",
+          "%DOC_EXT%"
+          ],
+          "env": {}
+      },
+      {
+          "name": "tectonic",
+          "command": "tectonic",
+          "args": [
+          "--synctex",
+          "--keep-logs",
+          "--print",
+          "%DOC%.tex"
+          ],
+          "env": {}
+      },
+      {
+          "name": "makeglossaries",
+          "command": "makeglossaries",
+          "args": [
+              "-d",
+              "%DIR%/out_dir",
+              "%DOCFILE%"
+          ]
+      }
+  ],
+  "latex-workshop.latex.recipes": [
+      {
+          "name": "latexmk",
+          "tools": [
+          "latexmk"
+          ]
+      },
+      {
+          "name": "pdflatex -> bibtex -> pdflatex * 2",
+          "tools": [
+          "pdflatex",
+          "bibtex",
+          "pdflatex",
+          "pdflatex"
+          ]
+      },
+      {
+          "name": "pdflatex ➞ makeglossaries ➞ pdflatex * 2",
+          "tools": [
+              "pdflatex",
+              "makeglossaries",
+              "pdflatex",
+              "pdflatex"
+          ]
+      }
+  ],
+  "latex-workshop.latex.autoBuild.cleanAndRetry.enabled": false,
+  "latex-workshop.latex.outDir": "%DIR%/out_dir",
+  "latex-workshop.latex.clean.subfolder.enabled": true,
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.view.pdf.zoom": "page-fit",
+  "latex-workshop.view.pdf.internal.synctex.keybinding": "double-click",
+  "ltex.enabled": [
+      "bibtex", "context", "latex", "markdown", "org",
+      "restructuredtext", "typst", "context.tex"
+  ],
+  "ltex.language": "en-US",
+  "ltex.additionalRules.enablePickyRules": true,
+  "ltex.bibtex.fields": {"abstract": false},
+  "ltex.diagnosticSeverity": {
+      "PASSIVE_VOICE": "hint",
+      "default": "information",
+      "MORFOLOGIK_RULE_EN_US": "warning",
+      "ENGLISH_WORD_REPEAT_BEGINNING_RULE": "hint",
+      "TOO_LONG_SENTENCE": "hint"
+  },
+  "ltex.latex.commands": {
+      "\\tableofcontents[]": "ignore", 
+      "\\@ifclassloaded{}{}{}": "ignore",
+      "\\includeonly{}": "ignore",  
+      "\\texttt{}": "dummy", // Inline formatting for code.
+      "\\newbool{}": "ignore",  
+      "\\setbool{}": "ignore",
+      "\\setbool{}{}": "ignore",
+      // Macros and environments definitions
+      "\\newcommand{}{}": "ignore",  
+      "\\renewcommand{}{}": "ignore", 
+      "\\newenvironment{}[][]{}{}": "ignore", 
+      "\\newenvironment{}[]{}{}": "ignore", 
+      "\\newenvironment{}": "ignore",  
+      "\\NewDocumentCommand{}{}{}": "ignore",  
+      "\\NewEnviron{}[]{}": "ignore",  
+      "\\newtheoremstyle{}{}{}{}{}{}{}{}{}": "ignore",  
+      "\\DeclarePairedDelimiterX{}[]{}{}": "ignore", 
+      "\\DeclarePairedDelimiter{}{}{}": "ignore", 
+      // Beamer
+      "\\setbeamertemplate{}[]{}": "ignore", 
+      "\\setbeamercolor{}{}": "ignore",  
+      "\\setbeamerfont{}{}": "ignore", 
+      "\\usebeamercolor[]{}": "ignore", 
+      "\\usebeamertemplate{}[]": "ignore",
+      "\\setbeamertemplate{}{}": "ignore", 
+      "\\setbeamertemplate{}[]": "ignore", 
+      "\\usebeamertemplate{}[]{}": "ignore",
+      "\\setbeamerfont{}": "ignore", 
+      "\\addtolength{}{}": "ignore", 
+      "\\movie{}{}": "ignore",
+      "\\movie[]{}{}": "ignore",
+      // Citations and references
+      "\\cite{}": "dummy",
+      "\\nocite{}": "ignore",
+      "\\cref[]{}": "dummy", 
+      "\\crefformat{}{}": "ignore",  
+      "\\Crefformat{}{}": "ignore", 
+      "\\crefmultiformat{}{}{}{}{}": "ignore",  
+      "\\Crefmultiformat{}{}{}{}{}": "ignore", 
+      "\\crtcrefreference{}": "dummy",  
+      // Changes annotations
+      "\\deleted{}": "ignore",
+      "\\todo{}": "ignore",
+      "\\todo[]{}": "ignore",
+      // ...
+  },
+  "latex-workshop.view.pdf.color.dark.backgroundColor": "#1e1e1e",
+  "latex-workshop.view.pdf.color.light.backgroundColor": "#1e1e1e",
+  "[markdown]": { "editor.wordWrap": "on" },
+  "[latex]": {
+      "editor.wordWrap": "on",
+      "editor.wrappingIndent": "indent"
+  }
+}

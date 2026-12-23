@@ -6,6 +6,29 @@ I'll most likely update this with new templates that I find useful later on.
 
 Disclaimer: I am no LaTeX pro nor am I a graphic designer.
 
+# VSCode Setup
+If you are using VSCode, I would suggest installing the following extensions:
+1. LaTeX Workshop by James Yu
+2. LTeX+ Grammar and Spell Checker
+
+I have also included a JSON file containing LaTeX-specific configurations that I use.
+You may paste them into your own VSCode settings JSON.
+
+## Specific Settings to Look for
+There are some settings that I would like to give attention to.
+1. `latex-workshop.latex.outDir`
+  This setting changes the output directory of LaTeX artifact files that are generated during compilation.
+  This is also where the PDF file will be located.
+  Providing a specific out directory is useful for organization.
+2. `latex-workshop.latex.tools`
+  This setting specifies LaTeX commands that the compiler will use when compiling `.tex` files.
+  You may also specify build arguments for each command, such as the custom out directory.
+3. `latex-workshop.latex.recipes`
+  This setting provides custom build macros that you can choose from when compiling a LaTeX document.
+  `latexmk` is the default build recipe that runs when you use the build shortcut.
+  You may choose the specific build recipe in the TeX tab in your VSCode window (provided you downloaded the extension).
+  This is especially useful (required even) when building LaTeX documents with glossaries.
+
 # Some Notes
 1. I only included the `.tex` files and some sample assets in the repo.
    You will have to build the `.pdf` file yourselves using your own LaTeX compiler or Overleaf.
