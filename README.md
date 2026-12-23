@@ -16,17 +16,14 @@ You may paste them into your own VSCode settings JSON.
 
 ## Specific Settings to Look for
 There are some settings that I would like to give attention to.
-1. `latex-workshop.latex.outDir`
-
+1. `latex-workshop.latex.outDir` &mdash;
   This setting changes the output directory of LaTeX artifact files that are generated during compilation.
   This is also where the PDF file will be located.
   Providing a specific out directory is useful for organization.
-2. `latex-workshop.latex.tools`
-
+2. `latex-workshop.latex.tools` &mdash;
   This setting specifies LaTeX commands that the compiler will use when compiling `.tex` files.
   You may also specify build arguments for each command, such as the custom out directory.
-3. `latex-workshop.latex.recipes`
-
+3. `latex-workshop.latex.recipes` &mdash;
   This setting provides custom build macros that you can choose from when compiling a LaTeX document.
   `latexmk` is the default build recipe that runs when you use the build shortcut.
   You may choose the specific build recipe in the TeX tab in your VSCode window (provided you downloaded the extension).
