@@ -22,6 +22,15 @@ out_dir/
 *.snm
 *.blg
 *-SAVE-ERROR
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.ist
+*.out
+*.toc
 
 # Ignore auxilliary files that may be in a directory
 **/*.aux
@@ -44,3 +53,12 @@ out_dir/
 **/*.snm
 **/*.blg
 **/*-SAVE-ERROR
+**/*.acn
+**/*.acr
+**/*.alg
+**/*.glg
+**/*.glo
+**/*.gls
+**/*.ist
+**/*.out
+**/*.toc
