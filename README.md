@@ -29,7 +29,7 @@ There are some settings that I would like to give attention to.
   You may choose the specific build recipe in the TeX tab in your VSCode window (provided you downloaded the extension).
   This is especially useful (required even) when building LaTeX documents with glossaries.
 
-<p style="text-align: center">
+<p align="center">
   <img src="./assets/vscode-tex-tab.jpg" alt="TeX tab in VSCode" />
 </p>
 
